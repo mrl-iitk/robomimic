@@ -1,0 +1,136 @@
+{
+    "algo_name": "dino_act",
+    "experiment": {
+        "name": "dino_act_hammer_cleanup_d0",
+        "validate": false,
+        "logging": {
+            "terminal_output_to_txt": true,
+            "log_tb": true,
+            "log_wandb": false,
+            "wandb_proj_name": "dino_act_mimicgen"
+        },
+        "save": {
+            "enabled": true,
+            "every_n_seconds": null,
+            "every_n_epochs": 10,
+            "epochs": [],
+            "on_best_validation": false,
+            "on_best_rollout_return": false,
+            "on_best_rollout_success_rate": true
+        },
+        "epoch_every_n_steps": 500,
+        "validation_epoch_every_n_steps": 50,
+        "render_video": true,
+        "keep_all_videos": false,
+        "video_skip": 5,
+        "rollout": {
+            "enabled": true,
+            "n": 20,
+            "horizon": 400,
+            "rate": 10,
+            "warmstart": 10,
+            "terminate_on_success": true
+        }
+    },
+    "train": {
+        "data": [
+            {
+                "path": "/home/rishavg/robomimic/tests/assets/mimicgen/stacking_and_pickplace/hammer_cleanup_d0.hdf5"
+            }
+        ],
+        "output_dir": "/home/rishavg/robomimic/trained_models",
+        "num_data_workers": 4,
+        "hdf5_cache_mode": "low_dim",
+        "hdf5_load_next_obs": false,
+        "hdf5_normalize_obs": false,
+        "hdf5_filter_key": null,
+        "hdf5_validation_filter_key": null,
+        "seq_length": 32,
+        "pad_seq_length": true,
+        "frame_stack": 1,
+        "pad_frame_stack": true,
+        "hdf5_return_pad_mask": true,
+        "action_keys": [
+            "actions"
+        ],
+        "action_config": {
+            "actions": {
+                "normalization": null
+            }
+        },
+        "cuda": true,
+        "batch_size": 8,
+        "num_epochs": 200,
+        "seed": 1,
+        "max_grad_norm": 1.0
+    },
+    "algo": {
+        "optim_params": {
+            "policy": {
+                "optimizer_type": "adamw",
+                "learning_rate": {
+                    "initial": 0.0001,
+                    "decay_factor": 0.1,
+                    "epoch_schedule": [150],
+                    "scheduler_type": "multistep"
+                },
+                "regularization": {
+                    "L2": 0.0001
+                }
+            }
+        },
+        "camera_keys": [
+            "agentview_image",
+            "robot0_eye_in_hand_image"
+        ],
+        "proprio_keys": [
+            "robot0_eef_pos",
+            "robot0_eef_quat",
+            "robot0_gripper_qpos"
+        ],
+        "vision": {
+            "model_name": "facebook/dinov2-small",
+            "image_size": 224,
+            "freeze": false,
+            "learning_rate": 0.00001,
+            "local_files_only": false
+        },
+        "act": {
+            "chunk_length": 32,
+            "latent_dim": 32,
+            "model_dim": 256,
+            "num_heads": 8,
+            "latent_encoder_layers": 4,
+            "decoder_layers": 6,
+            "latent_feedforward_dim": 1024,
+            "decoder_feedforward_dim": 2048,
+            "dropout": 0.1
+        },
+        "loss": {
+            "kl_weight": 10.0
+        }
+    },
+    "observation": {
+        "modalities": {
+            "obs": {
+                "low_dim": [
+                    "robot0_eef_pos",
+                    "robot0_eef_quat",
+                    "robot0_gripper_qpos"
+                ],
+                "rgb": [
+                    "agentview_image",
+                    "robot0_eye_in_hand_image"
+                ],
+                "depth": [],
+                "scan": []
+            },
+            "goal": {
+                "low_dim": [],
+                "rgb": [],
+                "depth": [],
+                "scan": []
+            }
+        }
+    }
+}

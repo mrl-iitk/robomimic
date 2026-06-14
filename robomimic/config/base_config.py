@@ -194,6 +194,10 @@ class BaseConfig(Config):
         self.train.pad_seq_length = True
         self.train.frame_stack = 1
         self.train.pad_frame_stack = True
+        # Return a boolean mask with True at real timesteps and False at padded
+        # timesteps. Sequence prediction algorithms should enable this so padded
+        # targets can be excluded from their losses.
+        self.train.hdf5_return_pad_mask = False
 
         # keys from hdf5 to load into each batch, besides "obs" and "next_obs". If algorithms
         # require additional keys from each trajectory in the hdf5, they should be specified here.
